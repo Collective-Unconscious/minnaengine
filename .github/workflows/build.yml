@@ -39,7 +39,7 @@ jobs:
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
           lookup-only: true
-          key: buildscripts-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
       - name: Install dependencies
         if: steps.cache-buildscripts.outputs.cache-hit != 'true'
@@ -47,7 +47,8 @@ jobs:
           export DEBIAN_FRONTEND="noninteractive"
           sudo apt-get update
           sudo apt-get install -yqq --no-install-recommends --no-install-suggests \
-            ca-certificates build-essential cmake ninja-build meson git ccache
+            ca-certificates build-essential cmake ninja-build meson git ccache \
+            nodejs npm
 
       - name: Use gcc problem matcher
         if: steps.cache-buildscripts.outputs.cache-hit != 'true'
@@ -60,6 +61,11 @@ jobs:
         env:
           BUILD_LIBLCF: "1"
 
+      - name: Install tsc in toolchain
+        if: steps.cache-buildscripts.outputs.cache-hit != 'true'
+        working-directory: buildscripts/emscripten/emsdk-portable/upstream/emscripten
+        run: npm install
+
       - name: Save cache
         uses: actions/cache/save@v6
         if: steps.cache-buildscripts.outputs.cache-hit != 'true'
@@ -69,7 +75,7 @@ jobs:
             buildscripts/emscripten/bin
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
-          key: buildscripts-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
   build:
     name: Emscripten (${{ matrix.profile.preset }})
@@ -91,7 +97,8 @@ jobs:
           export DEBIAN_FRONTEND="noninteractive"
           sudo apt-get update
           sudo apt-get install -yqq --no-install-recommends --no-install-suggests \
-            ca-certificates build-essential cmake ninja-build git ccache
+            ca-certificates build-essential cmake ninja-build git ccache \
+            nodejs npm
 
       - name: Clone repository
         uses: actions/checkout@v7
@@ -104,10 +111,9 @@ jobs:
             buildscripts/emscripten/bin
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
-          key: buildscripts-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
       - name: Use gcc problem matcher
-        if: steps.cache-buildscripts.outputs.cache-hit != 'true'
         run: echo "::add-matcher::.github/gcc_comment_matcher.json"
 
       - name: Configure
