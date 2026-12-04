@@ -39,7 +39,7 @@ jobs:
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
           lookup-only: true
-          key: buildscripts-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
       - name: Install dependencies
         if: steps.cache-buildscripts.outputs.cache-hit != 'true'
@@ -62,6 +62,7 @@ jobs:
           BUILD_LIBLCF: "1"
 
       - name: Install tsc in toolchain
+        if: steps.cache-buildscripts.outputs.cache-hit != 'true'
         working-directory: buildscripts/emscripten/emsdk-portable/upstream/emscripten
         run: npm install
 
@@ -74,7 +75,7 @@ jobs:
             buildscripts/emscripten/bin
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
-          key: buildscripts-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
   build:
     name: Emscripten (${{ matrix.profile.preset }})
@@ -110,7 +111,7 @@ jobs:
             buildscripts/emscripten/bin
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
-          key: buildscripts-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
       - name: Use gcc problem matcher
         run: echo "::add-matcher::.github/gcc_comment_matcher.json"
