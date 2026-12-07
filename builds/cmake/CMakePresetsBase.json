@@ -68,8 +68,9 @@
 				"PLAYER_WITH_FLUIDLITE": "OFF",
 				"PLAYER_WITH_XMP": "OFF",
 				"PLAYER_ENABLE_DRWAV": "OFF",
-				"PLAYER_JS_BUILD_SHELL": "ON",
-				"PLAYER_JS_GAME_URL": "/data/"
+				"PLAYER_JS_BUILD_SHELL": "OFF",
+				"PLAYER_JS_GAME_URL": "/data/",
+				"PLAYER_JS_ENABLE_ES6": "ON"
 			}
 		},
 		{
