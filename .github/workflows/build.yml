@@ -26,7 +26,7 @@ jobs:
         id: checkout-buildscripts
         with:
           repository: EasyRPG/buildscripts
-          ref: "b3ed5f25c0aa9d3cfac39cec7d3e9e0614f68c7d"
+          ref: "e32c201aa90c27ba980735cc03f336a668357667"
           path: buildscripts
 
       - name: Check cache
