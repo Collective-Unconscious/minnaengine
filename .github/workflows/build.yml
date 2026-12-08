@@ -39,7 +39,7 @@ jobs:
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
           lookup-only: true
-          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v2-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
       - name: Install dependencies
         if: steps.cache-buildscripts.outputs.cache-hit != 'true'
@@ -75,7 +75,7 @@ jobs:
             buildscripts/emscripten/bin
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
-          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v2-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
   build:
     name: Emscripten (${{ matrix.profile.preset }})
@@ -111,7 +111,7 @@ jobs:
             buildscripts/emscripten/bin
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
-          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v2-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
       - name: Use gcc problem matcher
         run: echo "::add-matcher::.github/gcc_comment_matcher.json"
