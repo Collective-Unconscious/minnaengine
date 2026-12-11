@@ -26,7 +26,7 @@ jobs:
         id: checkout-buildscripts
         with:
           repository: EasyRPG/buildscripts
-          ref: "b3ed5f25c0aa9d3cfac39cec7d3e9e0614f68c7d"
+          ref: "e32c201aa90c27ba980735cc03f336a668357667"
           path: buildscripts
 
       - name: Check cache
@@ -39,7 +39,7 @@ jobs:
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
           lookup-only: true
-          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v2-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
       - name: Install dependencies
         if: steps.cache-buildscripts.outputs.cache-hit != 'true'
@@ -75,7 +75,7 @@ jobs:
             buildscripts/emscripten/bin
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
-          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v2-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
   build:
     name: Emscripten (${{ matrix.profile.preset }})
@@ -111,7 +111,7 @@ jobs:
             buildscripts/emscripten/bin
             buildscripts/emscripten/lib
             buildscripts/emscripten/include
-          key: buildscripts-v1-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
+          key: buildscripts-v2-${{ runner.os }}-${{ steps.checkout-buildscripts.outputs.commit }}
 
       - name: Use gcc problem matcher
         run: echo "::add-matcher::.github/gcc_comment_matcher.json"
@@ -120,7 +120,6 @@ jobs:
         run: |
           VER="(GA, `date +%Y-%m-%d`)"
           cmake --preset ${{ matrix.profile.preset }} \
-            -DCMAKE_CXX_FLAGS="-Wall -Wextra -Wdeprecated -fsanitize=address,undefined" \
             -DPLAYER_VERSION_APPEND="$VER"
         env:
           EASYRPG_BUILDSCRIPTS: "${{ github.workspace }}/buildscripts"
